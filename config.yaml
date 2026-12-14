@@ -1,0 +1,107 @@
+camera:
+  source: 0
+  width: 1280
+  height: 720
+  fps: 30
+  autofocus: false
+  latency_s: 0.10
+
+field:
+  calibration_file: calibration/field.json
+  calibration_points:
+    - [-2.0,  4.0]
+    - [ 2.0,  4.0]
+    - [ 4.0, 10.0]
+    - [-4.0, 10.0]
+    - [-5.0, 18.0]
+    - [ 5.0, 18.0]
+    - [ 0.0, 14.0]
+  ignore_radius_m: 2.0
+  max_range_m: 35.0
+
+detector:
+  type: motion
+  process_width: 640
+  history: 300
+  var_threshold: 32
+  min_area_px: 350
+  learning_rate: 0.001
+  yolo_model: yolov8n.pt
+  yolo_conf: 0.35
+  target_color: null
+
+tracker:
+  accel_noise: 4.0
+  meas_noise_base_m: 0.15
+  meas_noise_per_m: 0.03
+  gate_m: 2.5
+  max_missed_frames: 12
+  min_hits_to_confirm: 8
+  stationary_speed_mps: 0.6
+  history_s: 4.0
+
+launcher:
+  launch_height_m: 0.9
+  tilt_deg: 25.0
+  catch_height_m: 1.3
+  pan_limit_deg: 45.0
+  pan_trim_deg: 0.0
+  range_trim_m: 0.0
+  pan_invert: false
+  steps_per_rev: 200
+  microsteps: 8
+  pan_gear_ratio: 4.0
+  pan_max_deg_s: 90.0
+  pan_accel_deg_s2: 360.0
+  pan_tolerance_deg: 1.0
+  min_range_m: 3.0
+  max_range_m: 25.0
+
+ball:
+  mass_kg: 0.12
+  diameter_m: 0.14
+  drag_coeff: 0.30
+
+wheels:
+  calibration_file: calibration/wheels.json
+  default_table:
+    - [0.0, 0]
+    - [5.0, 45]
+    - [8.0, 60]
+    - [11.0, 75]
+    - [14.0, 92]
+    - [17.0, 110]
+    - [20.0, 130]
+    - [25.0, 165]
+  balance_right: 1.0
+  spinup_s: 1.5
+  ready_tolerance: 0.03
+  prespin: true
+  idle_pwm: 0
+
+throw:
+  feed_delay_s: 0.25
+  arm_timeout_s: 4.0
+  cooldown_s: 2.0
+  lost_grace_s: 1.0
+  auto_fire: false
+  auto_fire_after_s: 1.0
+  auto_fire_min_speed_mps: 1.5
+
+serial:
+  port: auto
+  baud: 115200
+
+logging:
+  dir: logs
+
+sim:
+  seed: 1
+  calib_noise_px: 1.5
+  speed_noise: 0.03
+  pan_noise_deg: 0.7
+  drag_scale: 1.0
+  catch_radius_m: 0.75
+  camera_pos: [0.30, -0.10, 1.40]
+  camera_pitch_deg: 8.0
+  camera_hfov_deg: 70.0
