@@ -53,6 +53,8 @@ class LauncherController:
         dt = 0.0 if self._last_now is None else max(0.0, now - self._last_now)
         self._last_now = now
         self.io.update(now)
+        # wheels don't hit commanded pwm instantly. first-order lag so "ready"
+        # means the ball will actually leave at the speed we planned
         tau = max(1e-3, self.W.spinup_s / 3.0)
         self.wheel_est += (self.wheel_target - self.wheel_est) * (1 - math.exp(-dt / tau))
 
@@ -89,6 +91,8 @@ class LauncherController:
                 self._needed_rate += (rate - self._needed_rate) * min(1.0, dt / 0.3)
             self._last_needed = self.wheel_needed = float(sol.pwm)
             if self.W.prespin or self.state == State.ARMED:
+                # add tau * d(pwm)/dt so the laggy estimate arrives at the target
+                # instead of always trailing a moving runner
                 self._wheels(min(255.0, max(0.0, sol.pwm + tau * self._needed_rate)))
         elif sol is None or not sol.valid:
             self._last_needed, self._needed_rate = None, 0.0

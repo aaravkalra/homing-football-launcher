@@ -8,6 +8,8 @@ import time
 
 class PanGeometry:
     def __init__(self, L):
+        # motor steps -> turret degrees, including the belt ratio. sign flips if
+        # the wiring makes +pan go the wrong way on the field
         self.steps_per_deg = L.steps_per_rev * L.microsteps * L.pan_gear_ratio / 360.0
         self.sign = -1 if L.pan_invert else 1
         self.limit_steps = int(L.pan_limit_deg * self.steps_per_deg)

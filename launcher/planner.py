@@ -77,6 +77,8 @@ class Planner:
         lead = t_release - t_state
         T = 1.0
         p = pos
+        # flight time depends on where he is, and where he is depends on flight time.
+        # guess T, move him, look up tof, repeat. converges in a handful of iters
         for _ in range(30):
             p = pos + vel * (lead + T)
             d = math.hypot(*p) + self.L.range_trim_m

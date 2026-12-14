@@ -46,6 +46,8 @@ class MotionDetector:
     def detect(self, frame) -> list[Detection]:
         small, s = _resize(frame, self.width)
         self.frames += 1
+        # first frames: learn the background fast (lr=-1 is opencv's auto rate),
+        # then slow down so a standing runner doesn't get absorbed into the bg
         lr = -1 if self.frames < 15 else self.lr
         fg = self.bg.apply(small, learningRate=lr)
         _, fg = cv2.threshold(fg, 200, 255, cv2.THRESH_BINARY)

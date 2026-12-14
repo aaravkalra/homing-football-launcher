@@ -17,6 +17,7 @@ class Ball:
 
     @property
     def k(self) -> float:
+        # quadratic drag: a = -k * |v| * v. baked in so the integrator stays simple
         area = math.pi * (self.diameter_m / 2) ** 2
         return 0.5 * RHO_AIR * self.drag_coeff * area / self.mass_kg
 
@@ -43,6 +44,8 @@ def simulate_flight(speed: float, tilt_deg: float, launch_h: float, k: float,
     return np.array(ts), np.array(xs), np.array(zs)
 
 
+# one step for a whole grid of speeds. stops a trajectory the first time it
+# falls through catch height on the way down — that's the catch, not the bounce
 def _crossings(speeds, tilt_deg, launch_h, target_h, k, dt=0.002, t_max=8.0):
     v = np.asarray(speeds, dtype=float)
     th = math.radians(tilt_deg)

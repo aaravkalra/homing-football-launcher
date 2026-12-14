@@ -10,6 +10,7 @@ import numpy as np
 from .ballistics import simulate_flight
 from .field import FieldModel
 
+# (start xy in m, heading deg, speed m/s). +y is downfield, away from the gun
 ROUTES = {
     "go":       ((1.0, 6.0), 0.0, 3.5),
     "slant":    ((-5.0, 6.0), 50.0, 3.5),

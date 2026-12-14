@@ -13,6 +13,8 @@ class FieldModel:
         self.Hinv = np.linalg.inv(self.H)
         self._w_img = 1.0
         self._w_gnd = 1.0
+        # homography can flip the plane behind the camera. remember the sign of a
+        # known good point so image_to_ground can reject the other side
         if ref_img_pt is not None:
             self._w_img = np.sign(self.H @ [*ref_img_pt, 1.0])[2]
         if ref_ground_pt is not None:

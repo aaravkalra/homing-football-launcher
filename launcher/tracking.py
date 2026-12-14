@@ -17,6 +17,7 @@ def direction_label(vel, still_speed: float) -> str:
     return DIRECTIONS[int(((heading + 22.5) % 360) // 45)]
 
 
+# constant-velocity. state is [x, y, vx, vy]. accel noise is what lets him cut
 class KalmanCV:
 
     def __init__(self, xy, t, accel_noise, pos_std, vel_std=3.0):
